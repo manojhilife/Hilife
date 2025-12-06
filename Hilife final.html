@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hi Life Premium Womens Stay – Admission Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,Arial,sans-serif;
+  background:radial-gradient(circle at top,#fde68a,#7c3aed);
+  padding:20px;
+  display:flex;
+  justify-content:center;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  border-radius:22px;
+  padding:20px 18px 26px;
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+  border:2px solid rgba(124,58,237,0.4);
+  position:relative;
+  overflow:hidden;
+}
+.container::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(234,179,8,0.26),transparent 40%,rgba(88,28,135,0.3));
+  opacity:0.8;
+  pointer-events:none;
+}
+.inner{
+  position:relative;
+  z-index:1;
+}
+h2{
+  margin-top:0;
+  background:linear-gradient(90deg,#4c1d95,#7c3aed);
+  color:#fef9c3;
+  padding:10px;
+  text-align:center;
+  border-radius:999px;
+  font-size:1rem;
+  letter-spacing:0.03em;
+  box-shadow:0 4px 10px rgba(0,0,0,.35);
+  border:1px solid #facc15;
+}
+.sub-note{
+  text-align:center;
+  font-size:0.78rem;
+  color:#6b21a8;
+  margin-bottom:12px;
+}
+label{
+  font-size:0.78rem;
+  font-weight:500;
+  color:#4c1d95;
+  display:block;
+  margin-bottom:2px;
+}
+.mandatory{color:#dc2626;}
+input,textarea,select{
+  width:100%;
+  padding:9px 10px;
+  border-radius:10px;
+  border:1px solid #c4b5fd;
+  margin-bottom:10px;
+  background:#f5f3ff;
+  box-sizing:border-box;
+  font-size:0.9rem;
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;
+  border-color:#7c3aed;
+  background:#fff;
+}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:14px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(90deg,#4c1d95,#7c3aed);
+  color:#fff;
+  font-size:0.95rem;
+  font-weight:600;
+  box-shadow:0 10px 20px rgba(0,0,0,.35);
+}
+button:active{transform:scale(.97);}
+.small-btn{
+  width:auto;
+  padding:7px 10px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(90deg,#4c1d95,#7c3aed);
+  color:#fff;
+  font-size:0.75rem;
+}
+.upload-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:4px;
+  flex-wrap:wrap;
+}
+.fname{
+  font-size:0.7rem;
+  margin-top:-2px;
+  margin-bottom:10px;
+  color:#444;
+}
+#btnWhatsapp{
+  background:linear-gradient(90deg,#15803d,#22c55e);
+  display:none;
+}
+
+/* Crop popup */
+#cropOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.cropWindow{
+  background:#fff;
+  padding:14px;
+  border-radius:16px;
+  max-width:430px;
+  width:92%;
+}
+#cropImage{
+  max-width:100%;
+  max-height:60vh;
+  margin:auto;
+  display:block;
+}
+
+/* Date placeholder */
+input[type="date"]::before{
+  content:attr(placeholder);
+  color:#6b7280;
+  font-size:0.8rem;
+}
+input[type="date"]:focus::before,
+input[type="date"]:valid::before{
+  content:"" !important;
+}
+
+/* Error highlight */
+.error{border-color:#dc2626 !important;background:#fef2f2 !important;}
+.error-label{color:#b91c1c !important;}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="inner">
+    <h2>HI LIFE PREMIUM WOMENS STAY — ADMISSION FORM</h2>
+    <div class="sub-note">All fields marked with <span class="mandatory">*</span> are mandatory.</div>
+
+    <div class="grid-2">
+      <div>
+        <label id="lbl_fullName">Full Name <span class="mandatory">*</span></label>
+        <input id="fullName">
+      </div>
+      <div>
+        <label id="lbl_parentName">Parent Name <span class="mandatory">*</span></label>
+        <input id="parentName">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label id="lbl_mobile">Contact Number (10 digits) <span class="mandatory">*</span></label>
+        <input id="mobile">
+      </div>
+      <div>
+        <label id="lbl_parentMobile">Parent Contact (10 digits) <span class="mandatory">*</span></label>
+        <input id="parentMobile">
+      </div>
+    </div>
+
+    <label id="lbl_aadharNumber">Aadhaar Number (12 digits) <span class="mandatory">*</span></label>
+    <input id="aadharNumber">
+
+    <div class="grid-3">
+      <div>
+        <label id="lbl_dob">DOB <span class="mandatory">*</span></label>
+        <input type="date" id="dob" placeholder="DOB">
+      </div>
+      <div>
+        <label id="lbl_roomNo">Room No <span class="mandatory">*</span></label>
+        <input id="roomNo">
+      </div>
+      <div>
+        <label id="lbl_dateOfJoining">DOJ <span class="mandatory">*</span></label>
+        <input type="date" id="dateOfJoining" placeholder="DOJ">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label id="lbl_deposit">Deposit Amount <span class="mandatory">*</span></label>
+        <input id="deposit">
+      </div>
+      <div>
+        <label id="lbl_keysReceived">Almari Keys Received <span class="mandatory">*</span></label>
+        <select id="keysReceived">
+          <option value="">-- Select --</option>
+          <option>YES</option>
+          <option>NO</option>
+        </select>
+      </div>
+    </div>
+
+    <label id="lbl_qualification">Educational Qualification <span class="mandatory">*</span></label>
+    <input id="qualification">
+
+    <label id="lbl_workAddress">Working Place & Address <span class="mandatory">*</span></label>
+    <textarea id="workAddress"></textarea>
+
+    <label id="lbl_permanentAddress">Permanent Address <span class="mandatory">*</span></label>
+    <textarea id="permanentAddress"></textarea>
+
+    <h2>Upload Photos (Mandatory)</h2>
+
+    <!-- Profile -->
+    <label id="lbl_profile">Profile Photo <span class="mandatory">*</span></label>
+    <div class="upload-row">
+      <button class="small-btn" type="button" onclick="document.getElementById('profileCameraInput').click()">Camera</button>
+      <button class="small-btn" type="button" onclick="document.getElementById('profileGalleryInput').click()">Gallery</button>
+    </div>
+    <div id="pName" class="fname"></div>
+
+    <!-- Aadhaar Front -->
+    <label id="lbl_aadharFront">Aadhaar Front <span class="mandatory">*</span></label>
+    <div class="upload-row">
+      <button class="small-btn" type="button" onclick="document.getElementById('aadharFrontCameraInput').click()">Camera</button>
+      <button class="small-btn" type="button" onclick="document.getElementById('aadharFrontGalleryInput').click()">Gallery</button>
+    </div>
+    <div id="a1Name" class="fname"></div>
+
+    <!-- Aadhaar Back -->
+    <label id="lbl_aadharBack">Aadhaar Back <span class="mandatory">*</span></label>
+    <div class="upload-row">
+      <button class="small-btn" type="button" onclick="document.getElementById('aadharBackCameraInput').click()">Camera</button>
+      <button class="small-btn" type="button" onclick="document.getElementById('aadharBackGalleryInput').click()">Gallery</button>
+    </div>
+    <div id="a2Name" class="fname"></div>
+
+    <button id="btnPDF" type="button">Generate & Download PDF</button>
+    <button id="btnWhatsapp" type="button">Share on WhatsApp</button>
+  </div>
+</div>
+
+<!-- Hidden file inputs -->
+<input type="file" id="profileCameraInput" accept="image/*" capture="environment" style="display:none;">
+<input type="file" id="profileGalleryInput" accept="image/*" style="display:none;">
+<input type="file" id="aadharFrontCameraInput" accept="image/*" capture="environment" style="display:none;">
+<input type="file" id="aadharFrontGalleryInput" accept="image/*" style="display:none;">
+<input type="file" id="aadharBackCameraInput" accept="image/*" capture="environment" style="display:none;">
+<input type="file" id="aadharBackGalleryInput" accept="image/*" style="display:none;">
+
+<!-- Crop popup -->
+<div id="cropOverlay">
+  <div class="cropWindow">
+    <h3 id="cropTitle" style="text-align:center;"></h3>
+    <img id="cropImage">
+    <div style="display:flex;gap:10px;margin-top:10px;">
+      <button id="btnCropCancel" style="flex:1;background:#999;border:none;border-radius:50px;color:white;padding:10px;">Cancel</button>
+      <button id="btnCropApply" style="flex:1;background:#4b3de0;border:none;border-radius:50px;color:white;padding:10px;">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const { jsPDF } = window.jspdf;
+
+let P1=null,A1=null,A2=null,cropper=null,cropTarget=null,lastPdfFile=null;
+
+/* ==== CROP HELPERS ==== */
+function openCropper(file,target){
+  cropTarget=target;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById("cropImage");
+    img.src=e.target.result;
+    img.onload=()=>{
+      if(cropper) cropper.destroy();
+      cropper=new Cropper(img,{viewMode:1,dragMode:"move",autoCropArea:0.9});
+      document.getElementById("cropTitle").textContent=
+        target==="profile"?"Crop Profile Photo":
+        target==="aadharFront"?"Crop Aadhaar Front":
+        "Crop Aadhaar Back";
+      document.getElementById("cropOverlay").style.display="flex";
+    };
+  };
+  reader.readAsDataURL(file);
+}
+
+document.getElementById("btnCropCancel").onclick=()=>{
+  if(cropper) cropper.destroy();
+  cropper=null;
+  document.getElementById("cropOverlay").style.display="none";
+};
+
+document.getElementById("btnCropApply").onclick=()=>{
+  if(!cropper) return;
+  const url=cropper.getCroppedCanvas().toDataURL("image/png",1);
+  if(cropTarget==="profile") P1=url;
+  if(cropTarget==="aadharFront") A1=url;
+  if(cropTarget==="aadharBack") A2=url;
+  cropper.destroy();
+  cropper=null;
+  document.getElementById("cropOverlay").style.display="none";
+};
+
+/* ==== FILE CHANGE HANDLERS ==== */
+function handleFileChange(input, target, nameSpanId){
+  if(!input.files || !input.files[0]) return;
+  const file=input.files[0];
+  document.getElementById(nameSpanId).textContent=file.name;
+  openCropper(file,target);
+}
+
+document.getElementById("profileCameraInput").onchange=()=>handleFileChange(profileCameraInput,"profile","pName");
+document.getElementById("profileGalleryInput").onchange=()=>handleFileChange(profileGalleryInput,"profile","pName");
+document.getElementById("aadharFrontCameraInput").onchange=()=>handleFileChange(aadharFrontCameraInput,"aadharFront","a1Name");
+document.getElementById("aadharFrontGalleryInput").onchange=()=>handleFileChange(aadharFrontGalleryInput,"aadharFront","a1Name");
+document.getElementById("aadharBackCameraInput").onchange=()=>handleFileChange(aadharBackCameraInput,"aadharBack","a2Name");
+document.getElementById("aadharBackGalleryInput").onchange=()=>handleFileChange(aadharBackGalleryInput,"aadharBack","a2Name");
+
+/* ==== VALIDATION ==== */
+function clearErrors(){
+  document.querySelectorAll(".error").forEach(el=>el.classList.remove("error"));
+  document.querySelectorAll(".error-label").forEach(el=>el.classList.remove("error-label"));
+}
+function markError(inputId,labelId,message,errors){
+  document.getElementById(inputId).classList.add("error");
+  document.getElementById(labelId).classList.add("error-label");
+  errors.push(message);
+}
+
+/* ==== GENERATE PDF ==== */
+document.getElementById("btnPDF").onclick=()=>{
+  clearErrors();
+  const v=id=>document.getElementById(id).value.trim();
+  let errors=[];
+
+  if(!v("fullName")) markError("fullName","lbl_fullName","Full Name required",errors);
+  if(!v("parentName")) markError("parentName","lbl_parentName","Parent Name required",errors);
+  if(!/^\d{10}$/.test(v("mobile"))) markError("mobile","lbl_mobile","Contact Number must be 10 digits",errors);
+  if(!/^\d{10}$/.test(v("parentMobile"))) markError("parentMobile","lbl_parentMobile","Parent Contact must be 10 digits",errors);
+  if(!/^\d{12}$/.test(v("aadharNumber"))) markError("aadharNumber","lbl_aadharNumber","Aadhaar must be 12 digits",errors);
+  if(!v("dob")) markError("dob","lbl_dob","DOB required",errors);
+  if(!v("roomNo")) markError("roomNo","lbl_roomNo","Room No required",errors);
+  if(!v("dateOfJoining")) markError("dateOfJoining","lbl_dateOfJoining","DOJ required",errors);
+  if(!/^\d+$/.test(v("deposit"))) markError("deposit","lbl_deposit","Deposit must be numeric",errors);
+  if(!v("keysReceived")) markError("keysReceived","lbl_keysReceived","Select Keys Received",errors);
+  if(!v("qualification")) markError("qualification","lbl_qualification","Qualification required",errors);
+  if(!v("workAddress")) markError("workAddress","lbl_workAddress","Working Address required",errors);
+  if(!v("permanentAddress")) markError("permanentAddress","lbl_permanentAddress","Permanent Address required",errors);
+
+  if(!P1) errors.push("Profile Photo required");
+  if(!A1) errors.push("Aadhaar Front required");
+  if(!A2) errors.push("Aadhaar Back required");
+
+  if(errors.length){
+    alert("Please correct the following:\n\n- " + errors.join("\n- "));
+    return;
+  }
+
+  const pdf=new jsPDF("p","mm","a4");
+  const W=210,H=297,X=16;
+  let y=14;
+
+  // Page 1 border + header
+  pdf.setLineWidth(0.7);
+  pdf.rect(6,6,W-12,H-12);
+  pdf.setFillColor(76,29,149);
+  pdf.rect(6,6,W-12,14,"F");
+  pdf.setFont("times","bold");
+  pdf.setTextColor(250,250,210);
+  pdf.setFontSize(14);
+  pdf.text("HI LIFE PREMIUM WOMENS STAY",W/2,14,{align:"center"});
+  pdf.setFontSize(9);
+  pdf.text("1-88/6 prime arcedia,vikram hospital lane madhapur hyderabad 500081",W/2,19,{align:"center"});
+  pdf.setDrawColor(234,179,8);
+  pdf.setLineWidth(0.6);
+  pdf.line(10,21.5,W-10,21.5);
+
+  pdf.setTextColor(0,0,0);
+  y=26;
+  pdf.setFontSize(12);
+  pdf.text("ADMISSION FORM",W/2,y,{align:"center"});
+
+  // Photo
+  pdf.setDrawColor(0,0,0);
+  pdf.setLineWidth(0.5);
+  pdf.rect(W-50,24,38,50);
+  if(P1) pdf.addImage(P1,"PNG",W-49,25,36,48);
+
+  y+=16;
+  pdf.setFont("times","normal");
+  pdf.setFontSize(11);
+
+  const val=id=>document.getElementById(id).value.trim();
+
+  pdf.text("Name: "+val("fullName"),X,y);y+=7;
+  pdf.text("Parent Name: "+val("parentName"),X,y);y+=10;
+  pdf.text("Contact: "+val("mobile"),X,y);y+=7;
+  pdf.text("Parent Contact: "+val("parentMobile"),X,y);y+=10;
+  pdf.text("Aadhaar Number: "+val("aadharNumber"),X,y);y+=7;
+  pdf.text("DOB: "+val("dob"),X,y);y+=7;
+  pdf.text("Room No: "+val("roomNo"),X,y);y+=7;
+  pdf.text("DOJ: "+val("dateOfJoining"),X,y);y+=10;
+
+  // Deposit & Keys on 2 lines
+  pdf.text("Deposit: "+val("deposit"),X,y);y+=7;
+  pdf.text("Keys Received: "+val("keysReceived"),X,y);y+=12;
+
+  pdf.text("Educational Qualification:",X,y);y+=7;
+  pdf.text(val("qualification"),X+7,y);y+=12;
+  pdf.text("Working Address:",X,y);y+=7;
+  pdf.splitTextToSize(val("workAddress"),178).forEach(line=>{pdf.text(line,X+7,y);y+=5;});
+  y+=4;
+  pdf.text("Permanent Address:",X,y);y+=7;
+  pdf.splitTextToSize(val("permanentAddress"),178).forEach(line=>{pdf.text(line,X+7,y);y+=5;});
+
+  // Aadhaar images
+  const boxH=42,boxW=68,yImg=H-22-boxH,xF=(W/2)-boxW-5,xB=(W/2)+5;
+  pdf.text("Aadhaar Front",xF,yImg-4);
+  pdf.text("Aadhaar Back",xB,yImg-4);
+  pdf.rect(xF,yImg,boxW,boxH);
+  pdf.rect(xB,yImg,boxW,boxH);
+  if(A1) pdf.addImage(A1,"PNG",xF+1,yImg+2,boxW-2,boxH-4);
+  if(A2) pdf.addImage(A2,"PNG",xB+1,yImg+2,boxW-2,boxH-4);
+
+  // Page 2
+  pdf.addPage();
+  pdf.setLineWidth(0.7);
+  pdf.rect(6,6,W-12,H-12);
+  pdf.setFillColor(76,29,149);
+  pdf.rect(6,6,W-12,14,"F");
+  pdf.setTextColor(250,250,210);
+  pdf.setFont("times","bold");
+  pdf.setFontSize(13);
+  pdf.text("RULES & REGULATIONS",W/2,14,{align:"center"});
+  pdf.setFontSize(9);
+  pdf.text("1-88/6 prime arcedia,vikram hospital lane madhapur hyderabad 500081",W/2,19,{align:"center"});
+  pdf.setDrawColor(234,179,8);
+  pdf.setLineWidth(0.6);
+  pdf.line(10,21.5,W-10,21.5);
+
+  pdf.setTextColor(0,0,0);
+  pdf.setFont("times","normal");
+  pdf.setFontSize(11);
+  y=27;
+
+  const rules=[
+    "Guests are required to Provide their Aadhar card, company ID, and a passport-size photo.",
+    "Kindly ensure that the rent is paid by the 5th of every calendar month.",
+    "Outside peoples are not allowed to inside the rooms without owner permission. Fine RS-1000/-.",
+    "If you are vacating after completion of your date, Guest charges are applicable per day basis RS 400/- (4 sharing), RS 500/- (3 sharing), RS 600/- (2 sharing).",
+    "Wall stickers and smoking are prohibited in the rooms within the PG.",
+    "Tenant must give 30 days notice to vacate or pay 30 days rent.",
+    "One-time Maintenance fee is RS 1000/- (3 & 4 sharing) and RS 1500/- (2 sharing).",
+    "Management is not responsible for any loss/damage of belongings like gold, wallets, gadgets, vehicles, etc.",
+    "If any candidate damages Hostel property, recovery will be taken from the guest.",
+    "If you lose/misplace the room key/almari key you must bear replacement charges.",
+    "Guests are required to pay advance + running month rent on joining.",
+    "Payments once paid are non-refundable & non-transferable.",
+    "Rent will not be reduced/deducted for absent days.",
+    "Month is counted as 30 days (1st–30th), not (1st–1st).",
+    "Noise level must be kept low to allow others to study/sleep comfortably.",
+    "Please throw wastage in dustbin only.",
+    "Misbehavior or illegal activities will lead to immediate action by management without notice.",
+    "Alcohol & smoking in hostel premises are strictly prohibited.",
+    "Deposit cannot be adjusted against last month's rent, refund is only at departure.",
+    "Electric prepaid sub-meters are installed; electricity bill must be paid as per meter reading."
+  ];
+
+  rules.forEach((r,i)=>{
+    const lines=pdf.splitTextToSize((i+1)+". "+r,176);
+    pdf.text(lines,X+4,y);
+    y+=lines.length*5.5;
+  });
+
+  y+=16;
+  pdf.setFont("times","bold");
+  pdf.text("I agree to the above Rules & Regulations",W/2,y,{align:"center"});
+  y+=22;
+  pdf.line(W/2-45,y,W/2+45,y);
+  pdf.text("Signature of Candidate",W/2,y+6,{align:"center"});
+
+  const filename=(val("fullName")||"Form")+"_Admission.pdf";
+  const blob=pdf.output("blob");
+  lastPdfFile=new File([blob],filename,{type:"application/pdf"});
+  pdf.save(filename);
+  document.getElementById("btnWhatsapp").style.display="block";
+};
+
+/* ==== WHATSAPP SHARE ==== */
+document.getElementById("btnWhatsapp").onclick=async()=>{
+  const name=document.getElementById("fullName").value.trim();
+  const room=document.getElementById("roomNo").value.trim();
+  const doj=document.getElementById("dateOfJoining").value.trim();
+
+  const text=`Hi, I am sharing my admission form.
+Name: ${name}
+Room No: ${room}
+DOJ: ${doj}`;
+
+  if(lastPdfFile && navigator.canShare && navigator.canShare({files:[lastPdfFile]})){
+    try{
+      await navigator.share({files:[lastPdfFile],title:lastPdfFile.name,text:text});
+      return;
+    }catch(e){}
+  }
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+</script>
+</body>
+</html>
